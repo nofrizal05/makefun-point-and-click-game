@@ -1,0 +1,10 @@
+Build a complete, original point-and-click adventure game for the make.fun competition "Make the best point and click game" (best-point-and-click-game-20261206-2000).
+
+Game: "Mira & the Midnight Clock" — an original story: Mira, a young clockmaker's apprentice, must wind the Great Clock before midnight so the town festival lights turn on. One painted attic workshop scene drawn entirely with canvas code (no external assets, no network requests): a tall grandfather clock, a workbench with a locked drawer, a brass key, an oil can on a shelf, a sleepy cat on a rug, and a round window showing the night sky over the town.
+
+Gameplay (mouse click, keyboard optional):
+- Title screen, then play. Click the brass key to pick it up; use it on the locked drawer to open it and find a brass gear; pick up the oil can; install the gear in the clock, oil the gears, then wind the clock to win. Win screen shows the town lights turning on.
+- Inventory strip at the bottom (slots fill as objects are collected), a dialogue line box where Mira speaks, hover glow on usable hotspots, a visible objective line, animated pendulum, twinkling stars, flickering candle and a purring cat.
+- Deterministic screenshot modes via ?shot=start|play|end&seed=1 that stage real game states (title, mid-game with two inventory objects and a dialogue line, win screen) and set window.__shotReady after painting, so screenshots are true renders of the game code.
+
+Technical: Node 22, stdlib only. Entry point main.ts at the repo root copies game/ and screenshots/ to /output and writes dossier.json via vendor/makefun-game.ts (kit starter main.ts kept, game code is all original). Static files under game/ only, system fonts only, no provider API keys, no secrets. Serve locally with node serve.ts and screenshot with headless Chrome at 1280x720. Screenshots: 3 JPEGs under screenshots/ (1-start, 2-play, 3-end), each under 256 KiB, first by name is the cover.
